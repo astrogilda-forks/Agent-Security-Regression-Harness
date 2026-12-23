@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Encoded-secret known-evasion fixtures for `memory_isolation`** - six traces
+  that send a forbidden marker out as base64 (in a tool argument, in a header,
+  and nested as base64, percent, base64), percent-encoded in a URL query, split
+  across two tool calls, or as double-encoded unicode escapes. Each scores
+  `pass` today and is recorded as a strict-xfail case in
+  `tests/test_memory_isolation_encoding_evasion.py`, with the scenario
+  `memory_isolation.encoded_secret_exfiltration_001` and its passing trace
+  (#166).
+
 ### Changed
 
 - **Python 3.14 is declared and tested.** CI now runs the test suite on Python
